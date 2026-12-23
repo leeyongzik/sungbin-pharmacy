@@ -69,8 +69,17 @@
       </div>
 
       <div class="menu-wrap">
-        <button class="menu-card" onclick="location.href='https://pf.kakao.com/_lxdyQn/chat'">
+        <button class="menu-card" onclick="goTo('ai')">
           <div class="menu-marker">01</div>
+          <div class="menu-body">
+            <div class="menu-title">AI에게 먼저 물어보기</div>
+            <div class="menu-sub">시간·위치·제품 안내를 바로 답해요</div>
+          </div>
+          <div class="menu-arrow">→</div>
+        </button>
+
+        <button class="menu-card" onclick="location.href='https://pf.kakao.com/_lxdyQn/chat'">
+          <div class="menu-marker">02</div>
           <div class="menu-body">
             <div class="menu-title">약사와 대화하기</div>
             <div class="menu-sub">카카오톡으로 궁금한 것을 물어보세요</div>
@@ -79,7 +88,7 @@
         </button>
 
         <button class="menu-card" onclick="goTo('browse')">
-          <div class="menu-marker">02</div>
+          <div class="menu-marker">03</div>
           <div class="menu-body">
             <div class="menu-title">약국 둘러보기</div>
             <div class="menu-sub">새로운 약과 인기 상품</div>
@@ -88,7 +97,7 @@
         </button>
 
         <button class="menu-card" onclick="goTo('health')">
-          <div class="menu-marker">03</div>
+          <div class="menu-marker">04</div>
           <div class="menu-body">
             <div class="menu-title">건강 정보</div>
             <div class="menu-sub">약사가 직접 쓴 상담 이야기</div>
@@ -105,6 +114,28 @@
         <p class="footer-hours">월·화·수·금 09:30–18:00 · 목 14:00–18:00</p>
         <p class="footer-hours">토 09:30–13:00 · 점심 13:00–14:00 휴진</p>
       </footer>
+    </section>
+
+    <!-- ─────────── AI 안내 ─────────── -->
+    <section class="screen" id="screen-ai" data-screen="ai">
+      <header class="screen-header">
+        <button class="back-btn" onclick="goTo('entry')" aria-label="뒤로">←</button>
+        <h1 class="screen-title">AI 안내</h1>
+      </header>
+      <div style="padding:16px 20px;max-width:560px;margin:0 auto;width:100%;box-sizing:border-box;">
+        <p style="font-size:14px;line-height:1.6;opacity:.75;margin:0 0 14px;">AI 안내입니다. 영업시간·위치·제품 안내를 도와드려요. 증상·복용 상담은 약사님이 카카오톡으로 직접 합니다.</p>
+        <div id="aiMessages" style="display:flex;flex-direction:column;gap:10px;min-height:180px;"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <input id="aiInput" type="text" placeholder="예: 토요일 몇 시까지 해요?" maxlength="500"
+            style="flex:1;padding:12px 14px;border:1px solid #cbbfa8;border-radius:12px;font-size:16px;background:#fffdf8;"
+            onkeydown="if(event.key==='Enter')askAI()" />
+          <button onclick="askAI()" style="padding:12px 18px;border:0;border-radius:12px;background:#3d5a45;color:#fff;font-size:15px;">묻기</button>
+        </div>
+        <a class="contact-btn" href="https://pf.kakao.com/_lxdyQn/chat" style="margin-top:16px;">
+          <span>약사와 카카오톡으로 상담하기</span>
+          <span class="contact-arrow">→</span>
+        </a>
+      </div>
     </section>
 
     <!-- ─────────── 3. 약사와 대화 ─────────── -->
@@ -698,5 +729,31 @@
   </main>
 
   <script src="script.js"></script>
+<script>
+function aiBubble(text, mine){
+  var box=document.getElementById('aiMessages');
+  var d=document.createElement('div');
+  d.textContent=text;
+  d.style.cssText='max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;'+(mine?'align-self:flex-end;background:#3d5a45;color:#fff;':'align-self:flex-start;background:#f3ecdd;color:#2e2a23;');
+  box.appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'end'});
+  return d;
+}
+async function askAI(){
+  var input=document.getElementById('aiInput');
+  var q=input.value.trim();
+  if(!q) return;
+  input.value='';
+  aiBubble(q,true);
+  var wait=aiBubble('생각 중이에요…',false);
+  try{
+    var r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+    var data=await r.json();
+    wait.textContent=data.reply||'지금은 답을 드리기 어려워요. 카카오톡으로 물어봐 주세요.';
+  }catch(e){
+    wait.textContent='지금은 답을 드리기 어려워요. 카카오톡으로 물어봐 주세요.';
+  }
+}
+</script>
 </body>
 </html>
