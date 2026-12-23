@@ -80,6 +80,15 @@
           </div>
           <div class="menu-arrow">→</div>
         </button>
+
+        <button class="menu-card" onclick="goTo('health')">
+          <div class="menu-marker">03</div>
+          <div class="menu-body">
+            <div class="menu-title">건강 정보</div>
+            <div class="menu-sub">약사가 직접 쓴 상담 이야기</div>
+          </div>
+          <div class="menu-arrow">→</div>
+        </button>
       </div>
 
       <footer class="screen-footer">
@@ -167,6 +176,46 @@
           <div class="browse-tag">ALL</div>
           <div class="browse-title">여러 약들</div>
           <div class="browse-sub">전체 카테고리 둘러보기</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─────────── 건강 정보 ─────────── -->
+    <section class="screen" id="screen-health" data-screen="health"
+      style="background-image:url('images/back3.PNG'); background-size:cover; background-position:center top;">
+      <header class="screen-header screen-header-glass">
+        <button class="back-btn" onclick="goTo('entry')" aria-label="뒤로">←</button>
+        <h1 class="screen-title">건강 정보</h1>
+      </header>
+
+      <div class="browse-intro">
+        <p>약사가 직접 쓴 상담 이야기입니다.</p>
+        <p>천천히 읽어보세요.</p>
+      </div>
+
+      <div class="browse-wrap">
+        <button class="browse-card" onclick="location.href='https://pharmacy.centenaprima.com/nutrition/'">
+          <div class="browse-tag">NUTRITION</div>
+          <div class="browse-title">영양제 상담 안내</div>
+          <div class="browse-sub">처방약부터 확인하고 권합니다</div>
+        </button>
+
+        <button class="browse-card" onclick="location.href='https://blog.naver.com/naghkdwp/224526600953'">
+          <div class="browse-tag">STORY</div>
+          <div class="browse-title">고지혈증약과 영양제</div>
+          <div class="browse-sub">코엔자임 이야기</div>
+        </button>
+
+        <button class="browse-card" onclick="location.href='https://blog.naver.com/naghkdwp/224523180068'">
+          <div class="browse-tag">STORY</div>
+          <div class="browse-title">부모님 영양제</div>
+          <div class="browse-sub">처방약부터 확인합니다</div>
+        </button>
+
+        <button class="browse-card" onclick="location.href='https://pharmacy.centenaprima.com/hanbang/'">
+          <div class="browse-tag">HANBANG</div>
+          <div class="browse-title">한방과립 상담 안내</div>
+          <div class="browse-sub">체질과 증상을 보고 돕습니다</div>
         </button>
       </div>
     </section>
